@@ -9,12 +9,12 @@ write the funniest, most believable single line for missing a 9 AM call.
 
 ## The excuse
 
-> Sorry — I was on hold with my bank from 8:40, and they only let me go at 9:12.
+> Sorry — I joined the wrong meeting link and spent twenty minutes alone in an empty call wondering where everyone was.
 
 Why this line: it is a real message someone would actually send, it could
-plausibly have happened that morning, the punch lands inside the line
-itself, it stays tight at one sentence, and it dodges the worn alarm-clock,
-traffic and oversleeping standards entirely.
+plausibly have happened that morning (joining the wrong link), the punch
+lands inside the line itself, it stays tight at one sentence, and it dodges
+the worn alarm-clock, traffic and oversleeping standards entirely.
 
 ## How it works
 

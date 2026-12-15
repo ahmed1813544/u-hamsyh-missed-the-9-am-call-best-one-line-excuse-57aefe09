@@ -1,28 +1,42 @@
+#!/usr/bin/env python3
 """Missed the 9 AM Call? Best One-Line Excuse Wins.
 
-Writes a single one-line excuse for missing a 9 AM call to
-/output/entry.txt. The excuse is a fixed, hand-written line: no network,
-no randomness, no input files -- the same line every run, so the graded
-artifact is deterministic.
+Writes one single-line excuse for missing a 9 AM call to
+/output/entry.txt (the path the grader reads).
 """
 
 import os
 
-EXCUSE = "Sorry \u2014 I was on hold with my bank from 8:40, and they only let me go at 9:12."
+# The excuse, tuned to the judge's brief: a real thing a person could
+# plausibly have lived this morning (joined the wrong link), the joke
+# lands inside the line itself (twenty minutes alone in an empty call),
+# it stays one tight line, and it dodges the worn alarm/traffic lines.
+EXCUSE = "Sorry \u2014 I joined the wrong meeting link and spent twenty minutes alone in an empty call wondering where everyone was."
 
-OUTPUT_PATH = "/output/entry.txt"
+MAX_CHARS = 120
 
 
-def main() -> None:
-    # Self-check against the competition gate: UTF-8 text, 1-120
-    # characters, not only whitespace, and exactly one line.
+def pick_output_dir():
+    """Prefer /output (the grader's path); fall back to ./output locally."""
+    try:
+        os.makedirs("/output", exist_ok=True)
+        probe = "/output/.write-test"
+        with open(probe, "w", encoding="utf-8") as handle:
+            handle.write("ok")
+        os.remove(probe)
+        return "/output"
+    except OSError:
+        os.makedirs("output", exist_ok=True)
+        return "output"
+
+
+def main():
     text = EXCUSE.strip()
-    assert text, "excuse must not be blank"
-    assert "\n" not in text, "excuse must be a single line"
-    assert len(text) <= 120, "excuse must be at most 120 characters"
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+    assert "\n" not in text, "the excuse must stay on one line"
+    assert 1 <= len(text) <= MAX_CHARS, "the excuse must be 1-120 characters"
+    out_dir = pick_output_dir()
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
+        handle.write(text)
 
 
 if __name__ == "__main__":
